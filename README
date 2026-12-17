@@ -15,6 +15,23 @@ A citizen initiative is a group of residents that starts something in its own ne
 7. Let the model label the remaining regulations only if that comparison is good enough. Its labels go through the IG Parser again, into the same table.
 8. Count the table, per municipality and per year: how often an initiative is the one who acts, and how often it may decide rather than only be consulted. Background rows stay out of the count.
 
+## Repository
+
+A small sample is already in the repository, so a collaborator can read the texts without downloading them again. It is two regulations per search term: six XML files, about 380 KB in all. The full set is still only a few hundred regulations, so it can stay in the repository too.
+
+- `data/raw/` holds the XML files and `manifest.csv` (title, municipality, date, and the source link).
+- `data/statements/statements.csv` holds the 696 statement rows from those six files.
+- `src/download_cvdr.py` downloads the XML into `data/raw/`.
+- `src/split_statements.py` reads `data/raw/` and writes `data/statements/statements.csv`.
+- `coding/` is for the hand-coded sample, once step 3 is done.
+
+From the repository root:
+
+```
+python3 src/download_cvdr.py
+python3 src/split_statements.py
+```
+
 ## Example documents
 
 - [Nota Overheidsparticipatie 2025](https://lokaleregelgeving.overheid.nl/CVDR740668)
